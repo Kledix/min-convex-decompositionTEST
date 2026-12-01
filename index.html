@@ -1593,17 +1593,140 @@
       <h2>Work Distribution &amp; Acknowledgements</h2>
       <ul>
         <li><strong>Source Code Repository:</strong> All source files for this interactive report are publicly available
-          on <a href="https://github.com/Kledix/min-convex-decompositionTEST" target="_blank" rel="noopener">GitHub</a>.</li>
+          on <a href="https://github.com/Kledix/min-convex-decompositionTEST" target="_blank" rel="noopener">GitHub</a>.
+        </li>
         <li><strong>Work Distribution:</strong> <strong>Deliallisi Klejdi</strong> created the initial website version,
           framework, and visual style, built the interactive polygon demonstration, wrote the complexity analysis
           section, and started the theoretical walkthrough. Building on Klejdi's work, <strong>Aknaf Imran</strong>
           reorganized and expanded the step-by-step theoretical walkthrough to fill any conceptual gaps so that the
           paper is complete and easy to understand, added accurate illustrative SVG diagrams, improved some of the
           complexity analysis section, and wrote the post-2002 extensions.</li>
-        <li><strong>External &amp; AI Assistance:</strong> An AI assistant was used to help generate inline SVG diagrams
-          based on prompts from us, and help us create a clean visual layout alongside our text.</li>
       </ul>
     </section>
+
+    <section id="ai-journal" class="card reveal">
+      <h2>AI Journal</h2>
+      <p>This journal documents how AI assistants were used during the
+        creation of this interactive report, how their outputs were verified and corrected, and where our own decisions
+        guided the project.</p>
+
+      <h3>1. Tools and Models Used</h3>
+      <ul>
+        <li><strong>Claude (Anthropic — free tier):</strong> Used to generate the initial HTML/CSS/JS website structure,
+          implement the interactive Hertel–Mehlhorn polygon decomposition applet, and produce the initial custom inline
+          SVG diagrams (including the 13-vertex polygon used in all examples).</li>
+        <li><strong>Gemini (Google — free tier):</strong> Used first as a study companion while reading Keil &amp;
+          Snoeyink (2002), and later to turn our own notes into the website text step by step, as well as to generate
+          new SVGs for the canonical triangulations and Observation 2.</li>
+      </ul>
+
+
+
+      <h3>2. Significant Prompts and Responses</h3>
+      <ul>
+        <li>
+          <strong>1. Website Layout and Visual Style (Claude):</strong>
+          <ul>
+            <li><em>Prompt:</em> We asked Claude to generate a clean website layout built around the standard academic
+              sections we needed (Abstract, Introduction, Conclusion, References, etc.).</li>
+            <li><em>Response:</em> It gave us the base visual theme used across the entire site and a modular card
+              structure that made it easy to add new sections later.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>2. Interactive Polygon Demo (Claude):</strong>
+          <ul>
+            <li><em>Prompt:</em> Since we already knew what our programming contribution should be, we described the
+              interactive polygon decomposition tool we wanted and later asked for specific bug fixes and extra
+              features.</li>
+            <li><em>Response:</em> Claude generated the working JavaScript canvas applet, which we refined over a few
+              iterations until all features worked smoothly.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>3. Turning Our Study Notes into the Walkthrough (Gemini):</strong>
+          <ul>
+            <li><em>Prompt:</em> Before touching the site, we studied the paper thoroughly and compiled our
+              understanding into Markdown notes in Obsidian. After designing our own pedagogical structure to prioritize
+              intuition for our presentation, we fed our notes to Gemini and asked it to generate the website text
+              section by section.</li>
+            <li><em>Response:</em> It produced structured HTML drafts, which were never one-shot: we constantly gave
+              feedback to adjust formatting (such as using arrows, bullet points, or collapsed details) and corrected
+              parts where the model misunderstood our notes.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>4. Illustrative SVG Diagrams (Claude &amp; Gemini):</strong>
+          <ul>
+            <li><em>Prompt:</em> Because this geometry paper is much easier to follow with visuals, we asked both Claude
+              and Gemini to create inline SVG diagrams matching the exact concepts we wanted to show.</li>
+            <li><em>Response:</em> Early SVG drafts often contained geometric errors that contradicted the paper, but
+              after several feedback loops, the models produced clear and mathematically accurate diagrams.</li>
+          </ul>
+        </li>
+      </ul>
+
+
+      <h3>3. How We Checked, Corrected, and Rejected AI Outputs</h3>
+      <ul>
+        <li>
+          <strong>Checking Text Against Our Own Notes:</strong> When we asked the AI to turn a section of our Obsidian
+          notes into clean website text, it sometimes rephrased sentences in ways that made the explaination ambiguous
+          or
+          slightly wrong. Because we had studied the paper and written those notes ourselves, we immediately caught
+          whenever the output drifted from our understanding and instructed the AI to fix it so the site stayed strictly
+          faithful to the paper.
+        </li>
+        <li>
+          <strong>Rejecting/Fixing Flawed SVG Diagrams:</strong> Most of the outputs we rejected were early SVG
+          drafts. It is difficult to describe geometry purely in text, and the LLMs struggled to respect all of the
+          paper's rules at once—for example, generating shapes with no reflex vertices in situations where a reflex
+          vertex was mathematically required by earlier definitions. Whenever that happened, we rejected the drawing and
+          gave corrective feedback. While the LLMs were weak at geometric reasoning on their own, they were very
+          effective at rapidly generating all the SVG coordinates—which would have been hard for us to do
+          manually—leaving us only to spot and correct their mistakes.
+
+        </li>
+        <li>
+          <strong>Trimming/Hiding Excess Content for the Presentation:</strong> Because our study notes were as
+          detailed as possible, the AI often generated far more text than we could realistically cover in a 10–12 minute
+          oral presentation. To keep the main flow clear for the talk, we either asked the AI to delete unnecessary
+          parts or moved secondary proofs and edge cases into collapsed <code>&lt;details&gt;</code> sections for
+          readers exploring the website on their own.
+        </li>
+      </ul>
+
+
+      <h3>4. Our Own Decisions and Contributions</h3>
+      <ul>
+        <li><strong>Studying the Paper First:</strong> We read and understood the paper ourselves and wrote complete
+          Obsidian notes capturing our understanding before asking any LLM to write website content.</li>
+        <li><strong>Designing the Presentation &amp; Structure:</strong> We built the entire plan for how to organize
+          the presentation—deciding what each section should cover, what to skip or hide, and how to present it
+          visually. AI was only used to put this knowledge into the site, and through continuous feedback we made sure
+          everything aligned with our vision.</li>
+        <li><strong>Conceiving &amp; Refining the Interactive Demo:</strong> We came up with the idea for the
+          interactive demonstration ourselves and used AI to integrate it into the website, then refined it until it
+          behaved exactly as we wanted.</li>
+        <li><strong>Full Site &amp; Visual Verification:</strong> We reviewed the entire website to make sure no errors
+          remained and verified that every SVG diagram and mathematical explanation was accurate.</li>
+      </ul>
+
+
+      <h3>5. Access Limits</h3>
+      <ul>
+        <li>Because we only used free tiers, Claude enforced a strict message limit that occasionally interrupted our
+          chat. Whenever that happened, we either started a new conversation and re-explained the context or switched
+          over to Gemini.</li>
+        <li>Gemini's free tier did not block us with a hard message cap, but responses became noticeably slow once a
+          conversation grew long.</li>
+        <li>Because of free-tier context and output limits, we could not repeatedly pass huge files or ask the AI to
+          regenerate the entire <code>index.html</code> at once. Instead, we explicitly asked the models not to output
+          full files and worked section by section—finishing one part before moving on to the next to build the site
+          little by little.</li>
+      </ul>
+    </section>
+
 
 
 
